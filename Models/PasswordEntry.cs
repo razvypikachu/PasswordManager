@@ -1,4 +1,4 @@
-//parola salvata
+
 using System;
 
 namespace PasswordManager.Models
