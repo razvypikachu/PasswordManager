@@ -1,0 +1,63 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PasswordManager.ViewModels"
+             x:Class="PasswordManager.Views.VaultView"
+             x:DataType="vm:VaultViewModel">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <StackPanel Grid.Row="0" Margin="20,20,20,10" Spacing="8">
+            <TextBlock Text="Vault" FontSize="24" FontWeight="Bold"/>
+            <TextBox Text="{Binding SearchText}"
+                     PlaceholderText="Search by site, username or category..."/>
+        </StackPanel>
+
+        <ListBox Grid.Row="1"
+                 Margin="20,0"
+                 ItemsSource="{Binding Entries}"
+                 SelectedItem="{Binding SelectedEntry}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*,Auto,Auto" Margin="4">
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="{Binding SiteName}" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding Username}" Opacity="0.6"/>
+                            <TextBlock Text="{Binding Category}" Opacity="0.4" FontSize="11"/>
+                        </StackPanel>
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding AccessCount, StringFormat='👁 {0}'}"
+                                   VerticalAlignment="Center"
+                                   Margin="8,0"/>
+                        <TextBlock Grid.Column="2"
+                                   Text="{Binding CreatedAt, StringFormat='{}{0:dd/MM/yyyy}'}"
+                                   VerticalAlignment="Center"
+                                   Opacity="0.5"
+                                   FontSize="11"/>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Row="2" Margin="20,10,20,20" Spacing="8">
+            <Grid ColumnDefinitions="*,*">
+                <Button Grid.Column="0"
+                        Content="📋 Copy Password"
+                        Command="{Binding CopyPasswordCommand}"
+                        HorizontalAlignment="Stretch"
+                        Background="#2E74B5"
+                        Foreground="White"
+                        Margin="0,0,4,0"/>
+                <Button Grid.Column="1"
+                        Content="🗑 Delete"
+                        Command="{Binding DeleteCommand}"
+                        HorizontalAlignment="Stretch"
+                        Background="#C0392B"
+                        Foreground="White"
+                        Margin="4,0,0,0"/>
+            </Grid>
+            <TextBlock Text="{Binding StatusMessage}" Opacity="0.7"/>
+        </StackPanel>
+
+    </Grid>
+
+</UserControl>

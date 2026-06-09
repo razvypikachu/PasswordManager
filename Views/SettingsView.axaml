@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PasswordManager.ViewModels"
+             x:Class="PasswordManager.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+
+    <StackPanel Margin="40" Spacing="16" MaxWidth="500">
+
+        <TextBlock Text="Settings"
+                   FontSize="24"
+                   FontWeight="Bold"/>
+
+        <Separator/>
+
+        <TextBlock Text="Appearance"
+                   FontSize="16"
+                   FontWeight="SemiBold"/>
+
+        <ToggleSwitch Content="Dark Theme"
+                      IsChecked="{Binding IsDarkTheme}"/>
+
+        <Button Content="Apply Theme"
+                Command="{Binding ApplyThemeCommand}"
+                HorizontalAlignment="Left"
+                Background="#2E74B5"
+                Foreground="White"
+                Width="160"/>
+
+        <TextBlock Text="{Binding StatusMessage}"
+                   Opacity="0.7"/>
+
+        <Separator/>
+
+        <TextBlock Text="About"
+                   FontSize="16"
+                   FontWeight="SemiBold"/>
+
+        <TextBlock Text="Password Manager v1.0" Opacity="0.6"/>
+        <TextBlock Text="AES-256 encrypted storage" Opacity="0.6"/>
+        <TextBlock Text="Built with Avalonia UI + SQLite" Opacity="0.6"/>
+
+    </StackPanel>
+
+</UserControl>

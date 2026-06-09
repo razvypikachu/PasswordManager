@@ -1,0 +1,56 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:PasswordManager.ViewModels"
+        xmlns:views="using:PasswordManager.Views"
+        x:Class="PasswordManager.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Password Manager"
+        Width="900" Height="600"
+        WindowStartupLocation="CenterScreen">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid ColumnDefinitions="200,*">
+
+        <Border Grid.Column="0" Background="#1E1E2E" Padding="16">
+            <StackPanel Spacing="8">
+                <TextBlock Text="🔐 Password Manager"
+                           Foreground="White"
+                           FontWeight="Bold"
+                           FontSize="14"
+                           Margin="0,0,0,16"/>
+
+                <Button Content="🔍 Vault"
+                        Command="{Binding NavigateToVaultCommand}"
+                        HorizontalAlignment="Stretch"
+                        Background="#2E74B5"
+                        Foreground="White"/>
+
+                <Button Content="➕ Add Password"
+                        Command="{Binding NavigateToAddCommand}"
+                        HorizontalAlignment="Stretch"
+                        Background="#2E74B5"
+                        Foreground="White"/>
+
+                <Button Content="📊 Dashboard"
+                        Command="{Binding NavigateToDashboardCommand}"
+                        HorizontalAlignment="Stretch"
+                        Background="#2E74B5"
+                        Foreground="White"/>
+
+                <Button Content="⚙️ Settings"
+                        Command="{Binding NavigateToSettingsCommand}"
+                        HorizontalAlignment="Stretch"
+                        Background="#2E74B5"
+                        Foreground="White"/>
+            </StackPanel>
+        </Border>
+
+        <ContentControl Grid.Column="1"
+                        Content="{Binding CurrentView}"/>
+
+    </Grid>
+
+</Window>
